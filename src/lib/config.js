@@ -16,7 +16,7 @@
 
 export const CONFIG = {
   title: "Kohinoor 102 Secret Santa",
-  eventId: "kohinoor102-2026-v2",
+  eventId: "kohinoor102-2026-v3", // v3: fresh draw for the React site launch
 
   participants: ["Sahil", "Ashley", "Fiza", "Jino", "Maaheen", "Sara", "Sonu", "Zara"],
 

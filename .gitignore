@@ -1,5 +1,15 @@
-.claude/
+# dependencies and builds
 node_modules/
-firebase-debug.log
-*.log
-photos/17-captain-uniform-sunflowers-copy.jpg
+dist/
+
+# local-only helpers (not part of the site)
+_legacy/
+phone/
+scroll-world/
+
+# editor / OS
+.DS_Store
+Thumbs.db
+
+# local preview configs
+.claude/

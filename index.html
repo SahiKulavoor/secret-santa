@@ -5,83 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Kohinoor 102 Secret Santa</title>
   <meta name="description" content="Pick your name, draw your Secret Santa, and add your wishlist.">
-  <meta name="theme-color" content="#1a0d06">
-  <meta property="og:title" content="Kohinoor 102 Secret Santa">
-  <meta property="og:description" content="Pick your name, draw your giftee, and add your wishlist. 🎁">
-  <meta property="og:image" content="assets/fireplace-poster.jpg">
+  <meta name="theme-color" content="#150806">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/wood.jpg">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500..800&family=Cormorant+Garamond:ital,wght@0,500..700;1,500..700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="./assets/sw/start.jpg">
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js" crossorigin>
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js" crossorigin>
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js" crossorigin>
 </head>
 <body>
-  <!-- Fireplace behind the table -->
-  <div class="scene" aria-hidden="true">
-    <video class="fire" id="fire" muted loop playsinline preload="auto" poster="assets/fireplace-poster.jpg"></video>
-    <div class="fire-shade"></div>
-    <canvas id="embers"></canvas>
-  </div>
-
-  <header class="hero" id="masthead"></header>
-
-  <div class="table">
-    <div class="lights" id="lights" aria-hidden="true"></div>
-    <div class="table-top">
-      <aside class="pile pile-l" id="pileL" aria-label="Photos"></aside>
-
-      <div class="scroll">
-        <div class="roll roll-top" aria-hidden="true"></div>
-        <div class="paper">
-          <div class="paper-head" aria-hidden="true">
-            <svg class="holly" viewBox="0 0 64 40"><use href="#holly"/></svg>
-            <span>By order of Santa</span>
-            <svg class="holly flip" viewBox="0 0 64 40"><use href="#holly"/></svg>
-          </div>
-          <main id="app">
-            <div class="loading"><span class="spinner" aria-hidden="true"></span> Unrolling the scroll…</div>
-          </main>
-          <div class="seal" aria-hidden="true"><span>K·102</span></div>
-        </div>
-        <div class="roll roll-bottom" aria-hidden="true"></div>
-        <svg class="corner-holly tl" viewBox="0 0 64 40" aria-hidden="true"><use href="#holly"/></svg>
-        <svg class="corner-holly br" viewBox="0 0 64 40" aria-hidden="true"><use href="#holly"/></svg>
-        <div class="decor" id="decor"></div>
-      </div>
-
-      <aside class="pile pile-r" id="pileR" aria-label="More photos"></aside>
-    </div>
-    <footer class="foot" id="foot"></footer>
-  </div>
-
+  <div id="root"></div>
   <canvas id="fx" aria-hidden="true"></canvas>
-  <div id="modal-root"></div>
-
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
-    <button class="lb-btn lb-close" aria-label="Close photo">×</button>
-    <button class="lb-btn lb-prev" aria-label="Previous photo">‹</button>
-    <figure class="lb-polaroid">
-      <img id="lbImg" alt="">
-    </figure>
-    <button class="lb-btn lb-next" aria-label="Next photo">›</button>
-    <p class="lb-count" id="lbCount"></p>
-  </div>
-
-  <div id="toast" role="status" aria-live="polite"></div>
-
-  <!-- Reusable holly sprig -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="holly" viewBox="0 0 64 40">
-      <path d="M30 22c-6-9-17-12-27-8 4 2 5 6 3 9 4-1 8 1 9 5 3-3 8-4 12-2-1-2 0-3 3-4z" fill="#1f5a34"/>
-      <path d="M30 22c-6-9-17-12-27-8" fill="none" stroke="#123d22" stroke-width="1.2"/>
-      <path d="M34 22c6-9 17-12 27-8-4 2-5 6-3 9-4-1-8 1-9 5-3-3-8-4-12-2 1-2 0-3-3-4z" fill="#2a6b40"/>
-      <path d="M34 22c6-9 17-12 27-8" fill="none" stroke="#123d22" stroke-width="1.2"/>
-      <circle cx="28" cy="26" r="4.4" fill="#b3122a"/><circle cx="36" cy="27" r="4.4" fill="#c8182f"/><circle cx="32" cy="20.5" r="4.4" fill="#d21f36"/>
-      <circle cx="30.6" cy="19.3" r="1.2" fill="#fff" opacity=".7"/><circle cx="26.6" cy="24.8" r="1.1" fill="#fff" opacity=".6"/><circle cx="34.6" cy="25.8" r="1.1" fill="#fff" opacity=".6"/>
-    </symbol>
-  </svg>
-
-  <script type="module" src="app.js"></script>
+  <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

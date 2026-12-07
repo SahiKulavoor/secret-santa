@@ -39,9 +39,9 @@ export const prefs = {
 async function makeFirebase() {
   const base = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/`;
   const [{ initializeApp }, { getAuth, signInAnonymously }, F] = await Promise.all([
-    import(base + "firebase-app.js"),
-    import(base + "firebase-auth.js"),
-    import(base + "firebase-firestore.js"),
+    import(/* @vite-ignore */ base + "firebase-app.js"),
+    import(/* @vite-ignore */ base + "firebase-auth.js"),
+    import(/* @vite-ignore */ base + "firebase-firestore.js"),
   ]);
   const app = initializeApp(CONFIG.firebase);
   const auth = getAuth(app);
