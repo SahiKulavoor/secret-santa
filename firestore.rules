@@ -1,0 +1,89 @@
+rules_version = '2';
+
+// Kohinoor 102 Secret Santa — Firestore security rules.
+// Paste this whole file into Firebase console → Firestore Database → Rules → Publish.
+// You never need to edit it — names live in config.js.
+//
+// What these rules guarantee:
+//  • A name can be claimed only once. It then belongs to that phone/browser
+//    (its anonymous Firebase sign-in), and nobody else can take it over.
+//  • Who-got-whom (assignments) can only be read by the person who drew it.
+//    Nobody can list them through the app.
+//  • You can't draw yourself, draw a name that's already taken, draw twice,
+//    draw for someone else, or change your result.
+//  • Everyone can see all wishlists, but only you can edit yours (max 5 ideas).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function base(eid) { return /databases/$(database)/documents/events/$(eid); }
+    function claimPath(eid, pid) { return /databases/$(database)/documents/events/$(eid)/claims/$(pid); }
+    function poolPath(eid) { return /databases/$(database)/documents/events/$(eid)/meta/pool; }
+    function assignPath(eid, pid) { return /databases/$(database)/documents/events/$(eid)/assignments/$(pid); }
+
+    function ownsName(eid, pid) {
+      return signedIn() && exists(claimPath(eid, pid)) && get(claimPath(eid, pid)).data.uid == request.auth.uid;
+    }
+    function ownsNameAfter(eid, pid) {
+      return signedIn() && existsAfter(claimPath(eid, pid)) && getAfter(claimPath(eid, pid)).data.uid == request.auth.uid;
+    }
+    function validId(pid) { return pid is string && pid.matches('^[a-z0-9-]{1,40}$'); }
+
+    match /events/{eid} {
+
+      // Name → device. Readable only by its owner (or "doesn't exist yet").
+      match /claims/{pid} {
+        allow get: if signedIn() && (resource == null || resource.data.uid == request.auth.uid);
+        allow create: if signedIn() && validId(pid)
+          && request.resource.data.keys().hasOnly(['uid'])
+          && request.resource.data.uid == request.auth.uid;
+        // No update/delete from the app. To unlock a name, delete the doc in the Firebase console.
+      }
+
+      // Public status board: joined / drawn. Reveals nothing about who got whom.
+      match /people/{pid} {
+        allow read: if signedIn();
+        allow write: if ownsNameAfter(eid, pid)
+          && request.resource.data.keys().hasOnly(['claimed', 'drawn'])
+          && (request.resource.data.get('drawn', false) == false || existsAfter(assignPath(eid, pid)));
+      }
+
+      // The secret part. Readable only by the giver; written once; never listable.
+      match /assignments/{pid} {
+        allow get: if ownsName(eid, pid);
+        allow list: if false;
+        allow create: if ownsName(eid, pid)
+          && request.resource.data.keys().hasOnly(['receiver'])
+          && validId(request.resource.data.receiver)
+          && request.resource.data.receiver != pid
+          && (!exists(poolPath(eid)) || !(request.resource.data.receiver in get(poolPath(eid)).data.taken))
+          && request.resource.data.receiver in getAfter(poolPath(eid)).data.taken;
+      }
+
+      // Names already drawn (kept shuffled, so it doesn't reveal who drew them).
+      // Grows by exactly one name per draw.
+      match /meta/{doc} {
+        allow read: if signedIn();
+        allow create: if signedIn() && doc == 'pool'
+          && request.resource.data.keys().hasOnly(['taken'])
+          && request.resource.data.taken.size() == 1;
+        allow update: if signedIn() && doc == 'pool'
+          && request.resource.data.keys().hasOnly(['taken'])
+          && request.resource.data.taken.size() == resource.data.taken.size() + 1
+          && request.resource.data.taken.hasAll(resource.data.taken);
+      }
+
+      // Wishlists: everyone can read everyone's list (up to 5 ideas); only the owner can write.
+      match /wishlists/{pid} {
+        allow read: if signedIn();
+        allow write: if ownsName(eid, pid)
+          && request.resource.data.keys().hasOnly(['items', 'notes', 'updatedAt'])
+          && request.resource.data.items is list
+          && request.resource.data.items.size() <= 5
+          && request.resource.data.notes is string
+          && request.resource.data.notes.size() <= 600;
+      }
+    }
+  }
+}

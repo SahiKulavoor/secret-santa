@@ -1,0 +1,22 @@
+// Photos on the table. The caption is not shown; it is read out by screen readers. To add a photo, put it in photos/,
+// a ~400px copy in photos/thumbs/, and add a line below (w/h = the photo's size in pixels).
+export const PHOTOS = [
+  { file: "01-captain-uniform-sunflowers.jpg", w: 1086, h: 1448, caption: "Captain Za, reporting" },
+  { file: "02-group-tongues-out.jpg", w: 2212, h: 1659, caption: "Squad goals" },
+  { file: "03-group-living-room.jpg", w: 2576, h: 1449, caption: "The whole gang" },
+  { file: "04-red-saree-car.jpg", w: 1086, h: 1448, caption: "Red saree glam" },
+  { file: "05-rooftop-night-group.jpg", w: 960, h: 1280, caption: "Rooftop festive night" },
+  { file: "06-couple-elevator.jpg", w: 720, h: 1280, caption: "Elevator glam" },
+  { file: "07-festive-pair-night.jpg", w: 971, h: 570, caption: "Festive night out" },
+  { file: "08-pizza-night-group.jpg", w: 720, h: 1280, caption: "Pizza night!" },
+  { file: "09-night-out-trio.jpg", w: 1280, h: 960, caption: "Rock on" },
+  { file: "10-christmas-table-selfie.jpg", w: 1280, h: 960, caption: "Christmas table selfie" },
+  { file: "11-christmas-dinner-group.jpg", w: 1280, h: 960, caption: "Christmas dinner" },
+  { file: "12-bowl-hat-fist.jpg", w: 960, h: 1280, caption: "Bowl hat champion" },
+  { file: "13-lab-coat-selfie.jpg", w: 1200, h: 1600, caption: "Dr. Zara" },
+  { file: "14-striped-awning-party.jpg", w: 960, h: 1280, caption: "Party under the stripes" },
+  { file: "15-colourful-shirt-hug.jpg", w: 960, h: 1280, caption: "Shirt game strong" },
+  { file: "16-festive-table-group.jpg", w: 1280, h: 960, caption: "Feast mode" },
+  { file: "18-eating-sandwich.jpg", w: 1280, h: 960, caption: "Snack attack" },
+  { file: "19-holi-colours.jpg", w: 1659, h: 2212, caption: "Holi colours" },
+];

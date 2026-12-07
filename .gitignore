@@ -1,0 +1,5 @@
+.claude/
+node_modules/
+firebase-debug.log
+*.log
+photos/17-captain-uniform-sunflowers-copy.jpg
